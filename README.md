@@ -10,11 +10,12 @@ Les données proviennent de l'API [OMDb](https://www.omdbapi.com/).
 
 | Page | Contenu |
 | --- | --- |
-| `index.html` | Les **5 films populaires** (affiche, titre, année, petit résumé, lien « En savoir plus »), bouton **« Charger plus de films »** (5 par 5), et **historique des films consultés** |
+| `index.html` | Les **5 films populaires** et une section **Films de Noël**, (affiche, titre, année, petit résumé, lien « En savoir plus »), bouton **« Charger plus de films »** (5 par 5), et **historique des films consultés** |
 | `search.html` | Recherche **en temps réel** pendant la saisie, **sans rechargement de page**, bouton **« Charger plus de résultats »** |
 | `movie.html` | Titre, affiche, **résumé complet**, genres, réalisateur, acteurs, **notes** (IMDb, Rotten Tomatoes, Metacritic) et **date de sortie DVD** au format jj/mm/aaaa |
 
 - **Historique** : chaque film consulté est sauvegardé dans le `localStorage` (12 derniers, sans doublon) et affiché sur l'accueil, avec un bouton pour l'effacer.
+- **Thème de Noël** : logo PopFlix 100 % CSS avec bonnet de Noël, guirlande lumineuse, neige légère (désactivée si « réduire les animations » est activé), étoiles qui scintillent. Couleurs noir et rouge, toutes dans les variables `:root` de `src/styles/main.css`.
 - **Responsive mobile-first** : 2 colonnes sur mobile, 3 sur tablette, 5 sur ordinateur.
 - **Accessibilité** : HTML sémantique, lien d'évitement, `lang="fr"`, textes alternatifs, zones `aria-live` pour les chargements et erreurs, focus visible, gestion du focus après « Charger plus », respect de `prefers-reduced-motion`.
 
@@ -56,7 +57,9 @@ export const OMDB_API_KEY = 'votre_cle';
 │   ├── api/OmdbClient.js      classe d'accès à l'API (fetch, async/await, erreurs)
 │   ├── models/Movie.js        classe Movie : nettoie et formate les données OMDb
 │   ├── features/MovieSearch.js état de la recherche (pagination, annulation)
+│   ├── features/MovieShowcase.js section de films avec « Charger plus » (populaires, Noël)
 │   ├── storage/HistoryStore.js historique dans le localStorage
+│   ├── theme/christmas.js     décorations de Noël (neige, guirlande)
 │   ├── components/            éléments d'interface réutilisables (cartes, fiche, messages)
 │   ├── utils/                 fonctions utilitaires (DOM, dates, textes)
 │   ├── pages/                 un script par page : home.js, search.js, movie.js
