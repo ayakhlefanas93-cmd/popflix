@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Recherchez un film dans la base de données de CinéVillage." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <title>CinéVillage – Rechercher un film</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html">
+          <img class="logo__icon" src="/favicon.svg" alt="" width="32" height="32" />
+          <span>Ciné<strong>Village</strong></span>
+        </a>
+        <nav aria-label="Navigation principale">
+          <ul class="nav">
+            <li><a class="nav__link" href="index.html">Accueil</a></li>
+            <li><a class="nav__link" href="search.html" aria-current="page">Rechercher</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <section class="section" aria-labelledby="search-title">
+        <h1 id="search-title" class="page-title">Rechercher un film</h1>
+
+        <form id="search-form" class="search-form" role="search" novalidate>
+          <label class="search-form__label" for="search-input">
+            Titre du film <span class="search-form__hint">(de préférence en anglais, ex. « Guardians of the Galaxy »)</span>
+          </label>
+          <div class="search-form__field">
+            <input
+              id="search-input"
+              class="search-form__input"
+              type="search"
+              name="q"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Ex. : Interstellar"
+              aria-describedby="search-status"
+            />
+            <button class="button" type="submit">Rechercher</button>
+          </div>
+        </form>
+
+        <p id="search-status" class="status" role="status" hidden></p>
+
+        <h2 class="visually-hidden">Résultats de la recherche</h2>
+        <ul id="search-results" class="movie-grid" aria-busy="false"></ul>
+
+        <div class="section__actions">
+          <button id="search-more" class="button" type="button" hidden>Charger plus de résultats</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>CinéVillage – Données fournies par <a href="https://www.omdbapi.com/">OMDb API</a>.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/search.js"></script>
+  </body>
+</html>
