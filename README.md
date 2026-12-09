@@ -1,10 +1,10 @@
-# 🎬 CinéVillage – Mini-Projet Cinéma
+# 🎬 PopFlix – Mini-Projet Cinéma
 
 Application web permettant aux clients d'un cinéma de village de découvrir les films
 à l'affiche, de rechercher un film et d'en consulter la fiche détaillée.
 Les données proviennent de l'API [OMDb](https://www.omdbapi.com/).
 
-**Dépôt GitHub :** https://github.com/VOTRE_PSEUDO/cinevillage <!-- à remplacer par le lien de votre dépôt -->
+**Dépôt GitHub :** https://github.com/VOTRE_PSEUDO/popflix <!-- à remplacer par le lien de votre dépôt -->
 
 ## Fonctionnalités
 
