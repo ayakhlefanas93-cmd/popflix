@@ -1,5 +1,5 @@
 {
-  "name": "cinevillage",
+  "name": "popflix",
   "version": "1.0.0",
   "description": "Mini-projet Cinéma : site des films à l'affiche basé sur l'API OMDb",
   "private": true,

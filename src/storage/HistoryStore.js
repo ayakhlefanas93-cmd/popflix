@@ -1,6 +1,6 @@
 import { HISTORY_MAX_ITEMS } from '../config.js';
 
-const STORAGE_KEY = 'cinevillage:history';
+const STORAGE_KEY = 'popflix:history';
 
 /**
  * Historique des films consultés, sauvegardé dans le localStorage
