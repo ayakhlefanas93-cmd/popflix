@@ -3,6 +3,8 @@ import { HOME_PAGE_SIZE, POPULAR_MOVIE_IDS } from '../config.js';
 import { createMovieCard } from '../components/movieCard.js';
 import { setButtonLoading } from '../components/loadMoreButton.js';
 import { StatusMessage } from '../components/StatusMessage.js';
+import { renderHistory } from '../components/historyList.js';
+import { HistoryStore } from '../storage/HistoryStore.js';
 
 const client = new OmdbClient();
 
@@ -38,3 +40,26 @@ async function loadNextMovies() {
 
 loadMoreButton.addEventListener('click', loadNextMovies);
 loadNextMovies();
+
+// ----- Historique des films consultés -----
+
+const historyStore = new HistoryStore();
+const historyList = document.querySelector('#history-list');
+const historyEmpty = document.querySelector('#history-empty');
+const historyClearButton = document.querySelector('#history-clear');
+
+function showHistory() {
+  const entries = historyStore.getAll();
+  renderHistory(historyList, entries);
+  historyEmpty.hidden = entries.length > 0;
+  historyClearButton.hidden = entries.length === 0;
+}
+
+historyClearButton.addEventListener('click', () => {
+  historyStore.clear();
+  showHistory();
+  historyEmpty.focus();
+});
+
+// La page peut être restaurée depuis le cache (bouton "Retour") : on rafraîchit
+window.addEventListener('pageshow', showHistory);
