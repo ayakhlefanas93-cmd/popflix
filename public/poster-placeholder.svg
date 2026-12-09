@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="Affiche indisponible">
+  <rect width="300" height="450" fill="#1f2433"/>
+  <g fill="none" stroke="#5b6480" stroke-width="10" stroke-linejoin="round">
+    <rect x="90" y="160" width="120" height="100" rx="10"/>
+    <path d="M90 190h120M120 160v100M180 160v100"/>
+  </g>
+  <text x="150" y="310" fill="#8a93ad" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">Affiche indisponible</text>
+</svg>
