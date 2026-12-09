@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CinéVillage : les films à l'affiche de votre cinéma de village." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <title>CinéVillage – Films à l'affiche</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html">
+          <img class="logo__icon" src="/favicon.svg" alt="" width="32" height="32" />
+          <span>Ciné<strong>Village</strong></span>
+        </a>
+        <nav aria-label="Navigation principale">
+          <ul class="nav">
+            <li><a class="nav__link" href="index.html" aria-current="page">Accueil</a></li>
+            <li><a class="nav__link" href="search.html">Rechercher</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="hero__title">Les films populaires du moment</h1>
+        <p class="hero__text">
+          Découvrez la sélection de votre cinéma de village et trouvez votre prochaine séance.
+        </p>
+        <a class="button button--secondary" href="search.html">Rechercher un film</a>
+      </section>
+
+      <section class="section" aria-labelledby="popular-title">
+        <h2 id="popular-title" class="section__title">Films populaires</h2>
+        <ul id="popular-list" class="movie-grid" aria-live="polite" aria-busy="false"></ul>
+        <p id="popular-status" class="status" role="status" hidden></p>
+        <div class="section__actions">
+          <button id="popular-more" class="button" type="button">Charger plus de films</button>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="history-title">
+        <div class="section__header">
+          <h2 id="history-title" class="section__title">Vos derniers films consultés</h2>
+          <button id="history-clear" class="button button--ghost" type="button" hidden>
+            Effacer l'historique
+          </button>
+        </div>
+        <p id="history-empty" class="muted" tabindex="-1">
+          Vous n'avez encore consulté aucun film. Cliquez sur « En savoir plus » pour le retrouver ici.
+        </p>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>CinéVillage – Données fournies par <a href="https://www.omdbapi.com/">OMDb API</a>.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/pages/home.js"></script>
+  </body>
+</html>
