@@ -16,6 +16,10 @@
   --color-accent-hover: #ffd07a;
   --color-on-accent: #141824;
   --color-error: #ff8a80;
+  --color-white: #ffffff;
+  --color-red: #e50914;
+  --color-red-light: #ff3b45;
+  --font-title: system-ui, sans-serif;
   --color-focus: #7cc4ff;
 
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -151,17 +155,66 @@ ul {
   padding-block: var(--space-s);
 }
 
+/* ----- Logo PopFlix (texte stylé, sans image) ----- */
 .logo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-s);
-  color: var(--color-text);
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: baseline;
+  padding-top: 0.4rem; /* laisse la place au bonnet */
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
   text-decoration: none;
 }
 
-.logo strong {
-  color: var(--color-accent);
+.logo__pop {
+  color: var(--color-white);
+}
+
+.logo__flix {
+  color: var(--color-red-light);
+  /* léger effet lumineux rouge */
+  text-shadow:
+    0 0 6px rgb(229 9 20 / 70%),
+    0 0 18px rgb(229 9 20 / 45%);
+}
+
+.logo:hover .logo__flix {
+  text-shadow:
+    0 0 8px rgb(229 9 20 / 90%),
+    0 0 24px rgb(229 9 20 / 60%);
+}
+
+/* Le "P" sert de support au bonnet de Noël */
+.logo__hat {
+  position: relative;
+  display: inline-block;
+}
+
+/* Bonnet : un triangle rouge (clip-path) avec une bordure blanche en bas */
+.logo__hat::before {
+  content: '';
+  position: absolute;
+  top: -0.42em;
+  left: -0.08em;
+  width: 0.72em;
+  height: 0.52em;
+  background: linear-gradient(to top, var(--color-white) 0 26%, var(--color-red) 26%);
+  clip-path: polygon(0 100%, 100% 100%, 78% 38%, 104% 12%, 52% 4%);
+  transform: rotate(-10deg);
+}
+
+/* Pompon blanc au bout du bonnet */
+.logo__hat::after {
+  content: '';
+  position: absolute;
+  top: -0.5em;
+  left: 0.6em;
+  width: 0.18em;
+  height: 0.18em;
+  border-radius: 50%;
+  background: var(--color-white);
 }
 
 .nav {
