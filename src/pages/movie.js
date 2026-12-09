@@ -1,10 +1,12 @@
 import { OmdbClient } from '../api/OmdbClient.js';
 import { createMovieDetails } from '../components/movieDetails.js';
 import { StatusMessage } from '../components/StatusMessage.js';
+import { HistoryStore } from '../storage/HistoryStore.js';
 
 const IMDB_ID_PATTERN = /^tt\d{7,}$/;
 
 const client = new OmdbClient();
+const historyStore = new HistoryStore();
 const container = document.querySelector('#movie-details');
 const backLink = document.querySelector('#back-link');
 const status = new StatusMessage(document.querySelector('#movie-status'));
@@ -31,6 +33,7 @@ async function showMovie() {
     const movie = await client.getMovieById(id, { plot: 'full' });
     document.title = `CinéVillage – ${movie.title}`;
     container.replaceChildren(createMovieDetails(movie));
+    historyStore.add(movie); // le film rejoint l'historique de l'utilisateur
     status.clear();
   } catch (error) {
     status.error(error.message);

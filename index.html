@@ -43,6 +43,19 @@
           <button id="popular-more" class="button" type="button">Charger plus de films</button>
         </div>
       </section>
+
+      <section class="section" aria-labelledby="history-title">
+        <div class="section__header">
+          <h2 id="history-title" class="section__title">Vos derniers films consultés</h2>
+          <button id="history-clear" class="button button--ghost" type="button" hidden>
+            Effacer l'historique
+          </button>
+        </div>
+        <p id="history-empty" class="muted" tabindex="-1">
+          Vous n'avez encore consulté aucun film. Cliquez sur « En savoir plus » pour le retrouver ici.
+        </p>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
     </main>
 
     <footer class="site-footer">
