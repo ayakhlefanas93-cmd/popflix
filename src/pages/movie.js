@@ -2,6 +2,9 @@ import { OmdbClient } from '../api/OmdbClient.js';
 import { createMovieDetails } from '../components/movieDetails.js';
 import { StatusMessage } from '../components/StatusMessage.js';
 import { HistoryStore } from '../storage/HistoryStore.js';
+import { initChristmasTheme } from '../theme/christmas.js';
+
+initChristmasTheme();
 
 const IMDB_ID_PATTERN = /^tt\d{7,}$/;
 
@@ -31,7 +34,7 @@ async function showMovie() {
   status.loading('Chargement du film…');
   try {
     const movie = await client.getMovieById(id, { plot: 'full' });
-    document.title = `PopFlix – ${movie.title}`;
+    document.title = `PopFlix - ${movie.title}`;
     container.replaceChildren(createMovieDetails(movie));
     historyStore.add(movie); // le film rejoint l'historique de l'utilisateur
     status.clear();
