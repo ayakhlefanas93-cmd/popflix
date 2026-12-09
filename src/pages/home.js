@@ -25,9 +25,12 @@ async function loadNextMovies() {
 
   try {
     const movies = await client.getMoviesByIds(ids);
-    list.append(...movies.map((movie) => createMovieCard(movie, { showPlot: true })));
-    nextIndex += ids.length;
+    const cards = movies.map((movie) => createMovieCard(movie, { showPlot: true }));
+    list.append(...cards);
     status.clear();
+    // Après un clic sur "Charger plus", le focus va sur le premier nouveau film
+    if (nextIndex > 0) cards[0]?.querySelector('a')?.focus();
+    nextIndex += ids.length;
   } catch (error) {
     status.error(error.message);
   } finally {
