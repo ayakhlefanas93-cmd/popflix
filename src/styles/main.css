@@ -4,28 +4,36 @@
    les media queries (min-width) enrichissent la mise en page.
    ========================================================================== */
 
-/* ----- Variables ----- */
+/* ----- Variables : changez les couleurs ici, tout le site suit ----- */
 :root {
-  --color-bg: #0f121a;
-  --color-surface: #181d29;
-  --color-surface-2: #222838;
-  --color-border: #2e3548;
-  --color-text: #f2f3f7;
-  --color-text-muted: #aab1c4;
-  --color-accent: #f5b942;
-  --color-accent-hover: #ffd07a;
-  --color-on-accent: #141824;
-  --color-error: #ff8a80;
-  --color-white: #ffffff;
-  --color-red: #e50914;
-  --color-red-light: #ff3b45;
-  --font-title: system-ui, sans-serif;
-  --color-focus: #7cc4ff;
+  /* Couleurs principales : noir et rouge */
+  --color-black: #070708; /* fond noir profond */
+  --color-surface: #141417; /* cartes, blocs */
+  --color-surface-2: #1f1f24; /* survols, fonds secondaires */
+  --color-border: #2c2c33;
+  --color-red: #e50914; /* rouge vif : boutons, éléments importants */
+  --color-red-dark: #b20710; /* rouge au survol des boutons */
+  --color-red-light: #ff3b45; /* rouge lisible pour les textes sur fond noir */
+  --color-red-glow: rgb(229 9 20 / 55%); /* lueur rouge */
 
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Touches de Noël */
+  --color-white: #ffffff;
+  --color-gold: #f2c14e;
+
+  /* Textes */
+  --color-text: #f5f5f7;
+  --color-text-muted: #b4b4bf;
+  --color-error: #ff8a80;
+  --color-focus: #ffd166;
+
+  /* Polices (Google Fonts, chargées dans le <head> de chaque page) */
+  --font-title: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Formes et espacements */
   --radius: 0.75rem;
   --radius-small: 0.5rem;
-  --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 35%);
+  --shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 50%);
   --space-xs: 0.25rem;
   --space-s: 0.5rem;
   --space-m: 1rem;
@@ -52,7 +60,9 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--color-bg);
+  background:
+    radial-gradient(ellipse at top, rgb(229 9 20 / 12%), transparent 55%),
+    var(--color-black);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -70,16 +80,17 @@ img {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-red-light);
 }
 
 a:hover {
-  color: var(--color-accent-hover);
+  color: var(--color-white);
 }
 
 h1,
 h2,
 h3 {
+  font-family: var(--font-title);
   line-height: 1.2;
 }
 
@@ -122,8 +133,8 @@ ul {
   z-index: 100;
   padding: var(--space-s) var(--space-m);
   border-radius: var(--radius-small);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-red);
+  color: var(--color-white);
   font-weight: 700;
   transform: translateY(-200%);
 }
@@ -136,12 +147,83 @@ ul {
   color: var(--color-text-muted);
 }
 
-/* ----- En-tête ----- */
+/* ----- Guirlande lumineuse (ajoutée par src/theme/christmas.js) ----- */
+.garland {
+  display: flex;
+  justify-content: space-around;
+  height: 1.1rem;
+  overflow: hidden;
+  /* le fil de la guirlande */
+  background: linear-gradient(to bottom, transparent 0.2rem, #333 0.2rem 0.3rem, transparent 0.3rem);
+}
+
+.garland__bulb {
+  width: 0.5rem;
+  height: 0.75rem;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+  background: var(--bulb-color);
+  box-shadow: 0 0 0.5rem 0.1rem var(--bulb-color);
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+
+.garland__bulb:nth-child(3n + 1) {
+  --bulb-color: var(--color-red);
+}
+
+.garland__bulb:nth-child(3n + 2) {
+  --bulb-color: var(--color-gold);
+  animation-delay: 0.5s;
+}
+
+.garland__bulb:nth-child(3n) {
+  --bulb-color: var(--color-white);
+  animation-delay: 1s;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.35;
+    box-shadow: none;
+  }
+}
+
+/* ----- Neige (flocons créés par src/theme/christmas.js) ----- */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none; /* la neige ne bloque jamais les clics */
+}
+
+.snow__flake {
+  position: absolute;
+  top: -1rem;
+  border-radius: 50%;
+  background: var(--color-white);
+  opacity: 0.8;
+  /* transform uniquement : animation fluide, gérée par la carte graphique */
+  animation: snowfall linear infinite;
+  will-change: transform;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translate3d(var(--drift, 2rem), 105vh, 0);
+  }
+}
+
+/* ----- En-tête et navigation ----- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgb(15 18 26 / 92%);
+  background: rgb(7 7 8 / 92%);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -226,19 +308,21 @@ ul {
   display: block;
   padding: var(--space-s) var(--space-m);
   border-radius: 999px;
-  color: var(--color-text-muted);
+  color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .nav__link:hover {
-  color: var(--color-text);
+  color: var(--color-white);
   background: var(--color-surface-2);
 }
 
+/* Page en cours : en rouge */
 .nav__link[aria-current='page'] {
-  color: var(--color-on-accent);
-  background: var(--color-accent);
+  color: var(--color-white);
+  background: var(--color-red);
 }
 
 /* ----- Pied de page ----- */
@@ -258,21 +342,22 @@ ul {
   justify-content: center;
   min-height: 2.75rem; /* cible tactile confortable */
   padding: var(--space-s) var(--space-l);
-  border: 2px solid var(--color-accent);
+  border: 2px solid var(--color-red);
   border-radius: 999px;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-red);
+  color: var(--color-white);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
 .button:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: var(--color-on-accent);
+  border-color: var(--color-red-dark);
+  background: var(--color-red-dark);
+  color: var(--color-white);
+  box-shadow: 0 0 1rem var(--color-red-glow);
 }
 
 .button:disabled {
@@ -281,12 +366,14 @@ ul {
 }
 
 .button--secondary {
+  border-color: var(--color-white);
   background: transparent;
-  color: var(--color-accent);
 }
 
 .button--secondary:hover {
-  color: var(--color-on-accent);
+  border-color: var(--color-white);
+  background: var(--color-white);
+  color: var(--color-black);
 }
 
 .button--ghost {
@@ -299,19 +386,56 @@ ul {
 }
 
 .button--ghost:hover {
-  border-color: var(--color-error);
+  border-color: var(--color-red-light);
   background: transparent;
-  color: var(--color-error);
+  color: var(--color-red-light);
+  box-shadow: none;
 }
 
-/* ----- Sections ----- */
+/* ----- Bandeau d'accueil avec étoiles qui scintillent ----- */
 .hero {
+  position: relative;
+  overflow: hidden;
   margin-top: var(--space-l);
   padding: var(--space-l);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background:
-    radial-gradient(circle at top right, rgb(245 185 66 / 25%), transparent 60%),
+    radial-gradient(circle at 85% 20%, rgb(229 9 20 / 35%), transparent 55%),
     var(--color-surface);
+}
+
+/* Les étoiles : des petits points dorés/blancs dessinés en dégradés */
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.hero::before {
+  background:
+    radial-gradient(2px 2px at 12% 20%, var(--color-white), transparent),
+    radial-gradient(2px 2px at 70% 15%, var(--color-gold), transparent),
+    radial-gradient(1.5px 1.5px at 88% 65%, var(--color-white), transparent),
+    radial-gradient(2px 2px at 45% 85%, var(--color-gold), transparent);
+}
+
+.hero::after {
+  background:
+    radial-gradient(1.5px 1.5px at 30% 60%, var(--color-white), transparent),
+    radial-gradient(2px 2px at 60% 40%, var(--color-white), transparent),
+    radial-gradient(2px 2px at 92% 30%, var(--color-gold), transparent),
+    radial-gradient(1.5px 1.5px at 5% 80%, var(--color-gold), transparent);
+  animation-delay: 1.2s;
+}
+
+/* Le contenu reste au-dessus des étoiles */
+.hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hero__title {
@@ -319,11 +443,23 @@ ul {
   font-size: 1.75rem;
 }
 
+.hero__title em {
+  color: var(--color-red-light);
+  font-style: normal;
+}
+
 .hero__text {
   margin: 0 0 var(--space-m);
   color: var(--color-text-muted);
 }
 
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+/* ----- Sections ----- */
 .section {
   margin-top: var(--space-xl);
 }
@@ -337,13 +473,31 @@ ul {
   margin-bottom: var(--space-m);
 }
 
+/* Titres de section en rouge, avec une petite barre dorée */
 .section__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
   margin: 0 0 var(--space-m);
+  color: var(--color-red-light);
   font-size: 1.375rem;
+}
+
+.section__title::before {
+  content: '';
+  width: 0.3rem;
+  height: 1.2em;
+  border-radius: 999px;
+  background: var(--color-gold);
 }
 
 .section__header .section__title {
   margin: 0;
+}
+
+.section__intro {
+  margin: calc(-1 * var(--space-s)) 0 var(--space-m);
+  color: var(--color-text-muted);
 }
 
 .section__actions {
@@ -352,8 +506,17 @@ ul {
   margin-top: var(--space-l);
 }
 
+/* Section Noël : encadré discret aux couleurs de fête */
+.section--christmas {
+  padding: var(--space-l) var(--space-m);
+  border: 1px solid rgb(242 193 78 / 35%);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, rgb(229 9 20 / 14%), transparent 60%);
+}
+
 .page-title {
   margin: var(--space-l) 0 var(--space-m);
+  color: var(--color-red-light);
   font-size: 1.75rem;
 }
 
@@ -379,7 +542,7 @@ ul {
   margin-right: var(--space-s);
   vertical-align: -0.15em;
   border: 2px solid var(--color-border);
-  border-top-color: var(--color-accent);
+  border-top-color: var(--color-red);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -390,7 +553,7 @@ ul {
   }
 }
 
-/* ----- Grille de films ----- */
+/* ----- Grille et cartes de films ----- */
 .movie-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -403,19 +566,23 @@ ul {
   flex-direction: column;
   height: 100%;
   overflow: hidden;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
 }
 
+/* Survol : zoom léger + lueur rouge */
 .movie-card:hover,
 .movie-card:focus-within {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow);
+  transform: scale(1.03);
+  border-color: var(--color-red);
+  box-shadow: 0 0 1.5rem var(--color-red-glow);
 }
 
 .movie-card__poster {
   aspect-ratio: 2 / 3;
+  overflow: hidden;
   background: var(--color-surface-2);
 }
 
@@ -423,6 +590,12 @@ ul {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.movie-card:hover .poster,
+.movie-card:focus-within .poster {
+  transform: scale(1.06);
 }
 
 .movie-card__body {
@@ -469,7 +642,7 @@ ul {
   display: flex;
   gap: var(--space-m);
   overflow-x: auto;
-  padding-bottom: var(--space-s);
+  padding: var(--space-xs) var(--space-xs) var(--space-s);
   scroll-snap-type: x mandatory;
 }
 
@@ -493,6 +666,11 @@ ul {
   object-fit: cover;
   border-radius: var(--radius-small);
   background: var(--color-surface-2);
+  transition: box-shadow 0.25s;
+}
+
+.history-item:hover .history-item__poster {
+  box-shadow: 0 0 1rem var(--color-red-glow);
 }
 
 .history-item__title {
@@ -501,7 +679,7 @@ ul {
 }
 
 .history-item:hover .history-item__title {
-  color: var(--color-accent);
+  color: var(--color-red-light);
 }
 
 .history-item__year {
@@ -509,7 +687,7 @@ ul {
   font-size: 0.8125rem;
 }
 
-/* ----- Recherche ----- */
+/* ----- Barre de recherche ----- */
 .search-form {
   display: flex;
   flex-direction: column;
@@ -535,17 +713,24 @@ ul {
 
 .search-form__input {
   width: 100%;
-  min-height: 3rem;
-  padding: var(--space-s) var(--space-m);
+  min-height: 3.25rem;
+  padding: var(--space-s) var(--space-m) var(--space-s) 3rem;
   border: 2px solid var(--color-border);
   border-radius: 999px;
-  background: var(--color-surface);
+  /* icône loupe dessinée en SVG */
+  background: var(--color-surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4b4bf' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E")
+    no-repeat 1.1rem center / 1.2rem;
   color: var(--color-text);
   font: inherit;
+  font-size: 1.0625rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .search-form__input:focus {
-  border-color: var(--color-accent);
+  border-color: var(--color-red);
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(229 9 20 / 25%), 0 0 1.25rem var(--color-red-glow);
 }
 
 /* ----- Page film ----- */
@@ -569,7 +754,7 @@ ul {
 
 .movie-details__poster .poster {
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: 0 0 2rem var(--color-red-glow);
 }
 
 .movie-details__title {
@@ -584,7 +769,7 @@ ul {
 
 .movie-details__heading {
   margin: var(--space-l) 0 var(--space-s);
-  color: var(--color-accent);
+  color: var(--color-red-light);
   font-size: 1.125rem;
 }
 
@@ -604,11 +789,13 @@ ul {
   flex-direction: column;
   min-width: 8rem;
   padding: var(--space-s) var(--space-m);
+  border-left: 3px solid var(--color-gold);
   border-radius: var(--radius-small);
   background: var(--color-surface);
 }
 
 .ratings__value {
+  font-family: var(--font-title);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -645,9 +832,9 @@ ul {
 
 .tags li {
   padding: 0.125rem var(--space-s);
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-red-light);
   border-radius: 999px;
-  color: var(--color-accent);
+  color: var(--color-red-light);
   font-size: 0.875rem;
 }
 
@@ -676,6 +863,10 @@ ul {
     font-size: 2.25rem;
   }
 
+  .section--christmas {
+    padding: var(--space-xl) var(--space-l);
+  }
+
   .search-form__field {
     flex-direction: row;
   }
@@ -697,6 +888,10 @@ ul {
    Desktop (≥ 960px)
    ========================================================================== */
 @media (min-width: 60em) {
+  .logo {
+    font-size: 2rem;
+  }
+
   .movie-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -714,7 +909,7 @@ ul {
   .movie-details__poster {
     width: 100%;
     position: sticky;
-    top: 5rem;
+    top: 6rem;
   }
 
   .movie-details__title {
@@ -722,12 +917,17 @@ ul {
   }
 }
 
-/* Respect du réglage "réduire les animations" du système */
+/* Respect du réglage "réduire les animations" du système :
+   plus de scintillement, de zoom ni de neige (voir aussi christmas.js) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .snow {
+    display: none;
   }
 }
