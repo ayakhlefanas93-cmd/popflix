@@ -2,6 +2,9 @@ import { OmdbClient } from '../api/OmdbClient.js';
 import { createMovieDetails } from '../components/movieDetails.js';
 import { StatusMessage } from '../components/StatusMessage.js';
 import { HistoryStore } from '../storage/HistoryStore.js';
+import { initChristmasTheme } from '../theme/christmas.js';
+
+initChristmasTheme();
 
 const IMDB_ID_PATTERN = /^tt\d{7,}$/;
 
