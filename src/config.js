@@ -54,3 +54,17 @@ export const POPULAR_MOVIE_IDS = [
   'tt0109830', // Forrest Gump
   'tt0111161', // Les Évadés
 ];
+
+/** Sélection de films de Noël affichée sur la page d'accueil. */
+export const CHRISTMAS_MOVIE_IDS = [
+  'tt0099785', // Maman, j'ai raté l'avion !
+  'tt0170016', // Le Grinch (2000)
+  'tt0319343', // Elfe
+  'tt0338348', // Le Pôle Express
+  'tt4729430', // La Légende de Klaus
+  'tt0104431', // Maman, j'ai encore raté l'avion !
+  'tt2709692', // Le Grinch (2018)
+  'tt0107688', // L'Étrange Noël de Monsieur Jack
+  'tt0314331', // Love Actually
+  'tt1430607', // Mission : Noël
+];

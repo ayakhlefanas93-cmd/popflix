@@ -5,6 +5,9 @@ import { MovieSearch, isAbortError } from '../features/MovieSearch.js';
 import { createMovieCard } from '../components/movieCard.js';
 import { setButtonLoading } from '../components/loadMoreButton.js';
 import { StatusMessage } from '../components/StatusMessage.js';
+import { initChristmasTheme } from '../theme/christmas.js';
+
+initChristmasTheme();
 
 const movieSearch = new MovieSearch(new OmdbClient());
 
