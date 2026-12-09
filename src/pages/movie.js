@@ -31,7 +31,7 @@ async function showMovie() {
   status.loading('Chargement du film…');
   try {
     const movie = await client.getMovieById(id, { plot: 'full' });
-    document.title = `CinéVillage – ${movie.title}`;
+    document.title = `PopFlix – ${movie.title}`;
     container.replaceChildren(createMovieDetails(movie));
     historyStore.add(movie); // le film rejoint l'historique de l'utilisateur
     status.clear();
