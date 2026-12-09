@@ -1,0 +1,40 @@
+import { OmdbClient } from '../api/OmdbClient.js';
+import { HOME_PAGE_SIZE, POPULAR_MOVIE_IDS } from '../config.js';
+import { createMovieCard } from '../components/movieCard.js';
+import { setButtonLoading } from '../components/loadMoreButton.js';
+import { StatusMessage } from '../components/StatusMessage.js';
+
+const client = new OmdbClient();
+
+const list = document.querySelector('#popular-list');
+const loadMoreButton = document.querySelector('#popular-more');
+const status = new StatusMessage(document.querySelector('#popular-status'));
+
+let nextIndex = 0;
+
+/** Charge les 5 films populaires suivants et les ajoute à la grille. */
+async function loadNextMovies() {
+  const ids = POPULAR_MOVIE_IDS.slice(nextIndex, nextIndex + HOME_PAGE_SIZE);
+  if (ids.length === 0) return;
+
+  setButtonLoading(loadMoreButton, true);
+  list.setAttribute('aria-busy', 'true');
+  status.loading('Chargement des films…');
+
+  try {
+    const movies = await client.getMoviesByIds(ids);
+    list.append(...movies.map((movie) => createMovieCard(movie, { showPlot: true })));
+    nextIndex += ids.length;
+    status.clear();
+  } catch (error) {
+    status.error(error.message);
+  } finally {
+    list.setAttribute('aria-busy', 'false');
+    setButtonLoading(loadMoreButton, false);
+    // Plus de films dans la sélection : on cache le bouton
+    loadMoreButton.hidden = nextIndex >= POPULAR_MOVIE_IDS.length;
+  }
+}
+
+loadMoreButton.addEventListener('click', loadNextMovies);
+loadNextMovies();
