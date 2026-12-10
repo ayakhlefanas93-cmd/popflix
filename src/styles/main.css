@@ -344,12 +344,119 @@ ul {
 
 /* ----- Pied de page ----- */
 .site-footer {
+  position: relative;
   margin-top: var(--space-xl);
-  padding-block: var(--space-l);
-  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-xl);
+  background: linear-gradient(to bottom, rgb(20 20 23 / 85%), rgb(7 7 8 / 97%));
+  backdrop-filter: blur(6px);
   color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* Liseré en haut du pied de page : rouge, doré, blanc comme la guirlande */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--color-red), var(--color-gold), var(--color-white), var(--color-gold), var(--color-red));
+  box-shadow: 0 0 1rem var(--color-red-glow);
+}
+
+/* Mobile : une colonne ; les colonnes s'ajoutent sur grand écran */
+.site-footer__grid {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.logo--small {
+  font-size: 1.5rem;
+}
+
+.site-footer__tagline {
+  margin: var(--space-s) 0 0;
+}
+
+.site-footer__title {
+  margin: 0 0 var(--space-s);
+  color: var(--color-white);
   font-size: 0.875rem;
-  text-align: center;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-footer__nav ul {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.site-footer__nav a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-footer__nav a:hover {
+  color: var(--color-red-light);
+  text-decoration: underline;
+}
+
+/* Badge "Propulsé par OMDb API" */
+.api-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--color-red);
+  border-radius: 999px;
+  background: rgb(229 9 20 / 12%);
+  color: var(--color-white);
+  text-decoration: none;
+  transition: box-shadow 0.2s, background-color 0.2s;
+}
+
+.api-badge:hover {
+  background: rgb(229 9 20 / 22%);
+  color: var(--color-white);
+  box-shadow: 0 0 1rem var(--color-red-glow);
+}
+
+.api-badge__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-gold);
+}
+
+.api-badge__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.api-badge__label {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.site-footer__note {
+  margin: var(--space-s) 0 0;
+  font-size: 0.8125rem;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-m);
+  margin-top: var(--space-l);
+  padding-block: var(--space-m);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+}
+
+.site-footer__bottom p {
+  margin: 0;
 }
 
 /* ----- Boutons ----- */
@@ -954,6 +1061,10 @@ ul {
 
   .home-link img {
     width: 4.5rem;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1.4fr 1fr 1.4fr;
   }
 
   .movie-grid {
