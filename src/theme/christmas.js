@@ -51,16 +51,8 @@ function addSnow() {
   document.body.append(snow);
 }
 
-/** Met l'année en cours dans le pied de page (© 2026, 2027…). */
-function updateFooterYear() {
-  document.querySelectorAll('[data-current-year]').forEach((element) => {
-    element.textContent = new Date().getFullYear();
-  });
-}
-
 /** Lance les décorations communes (à appeler une fois par page). */
 export function initChristmasTheme() {
-  updateFooterYear();
   addGarland();
 
   // Accessibilité : pas de neige si l'utilisateur a demandé moins d'animations
