@@ -1,12 +1,6 @@
 import { createElement } from '../utils/dom.js';
 import { createPoster } from './poster.js';
 
-/**
- * Carte d'un film : affiche, titre, année, (petit résumé) et lien "En savoir plus".
- * @param {import('../models/Movie.js').Movie} movie
- * @param {{ showPlot?: boolean }} [options]
- * @returns {HTMLLIElement}
- */
 export function createMovieCard(movie, { showPlot = false } = {}) {
   const plot =
     showPlot && movie.shortPlot

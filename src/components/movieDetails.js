@@ -1,7 +1,6 @@
 import { createElement } from '../utils/dom.js';
 import { createPoster } from './poster.js';
 
-/** Ligne "terme / définition" de la fiche technique. */
 function createInfo(term, ...content) {
   return [createElement('dt', { text: term }), createElement('dd', {}, content)];
 }
@@ -30,11 +29,6 @@ function createRatings(ratings) {
   );
 }
 
-/**
- * Fiche complète d'un film pour movie.html.
- * @param {import('../models/Movie.js').Movie} movie
- * @returns {HTMLElement}
- */
 export function createMovieDetails(movie) {
   const subtitle = [movie.year, movie.runtime].filter(Boolean).join(' · ');
 
