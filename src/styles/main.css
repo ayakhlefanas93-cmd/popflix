@@ -369,6 +369,7 @@ ul {
 .site-footer__grid {
   display: grid;
   gap: var(--space-l);
+  padding-bottom: var(--space-xl);
 }
 
 .logo--small {
@@ -442,21 +443,6 @@ ul {
 .site-footer__note {
   margin: var(--space-s) 0 0;
   font-size: 0.8125rem;
-}
-
-.site-footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-m);
-  margin-top: var(--space-l);
-  padding-block: var(--space-m);
-  border-top: 1px solid var(--color-border);
-  font-size: 0.8125rem;
-}
-
-.site-footer__bottom p {
-  margin: 0;
 }
 
 /* ----- Boutons ----- */
