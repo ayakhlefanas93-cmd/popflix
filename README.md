@@ -15,7 +15,7 @@ Les données proviennent de l'API [OMDb](https://www.omdbapi.com/).
 | `movie.html` | Titre, affiche, **résumé complet**, genres, réalisateur, acteurs, **notes** (IMDb, Rotten Tomatoes, Metacritic) et **date de sortie DVD** au format jj/mm/aaaa |
 
 - **Historique** : chaque film consulté est sauvegardé dans le `localStorage` (12 derniers, sans doublon) et affiché sur l'accueil, avec un bouton pour l'effacer.
-- **Thème de Noël** : logo PopFlix 100 % CSS avec bonnet de Noël, guirlande lumineuse, neige légère (désactivée si « réduire les animations » est activé), étoiles qui scintillent. Couleurs noir et rouge, toutes dans les variables `:root` de `src/styles/main.css`.
+- **Thème de Noël** : maison en bonbons qui sert de bouton « Accueil », bonhomme en pain d'épices qui mange du popcorn, barre de recherche décorée sur l'accueil, sapin décoré en fond d'écran (images SVG dans `public/decor/`), logo PopFlix 100 % CSS avec bonnet de Noël, guirlande lumineuse, neige légère (désactivée si « réduire les animations » est activé), étoiles qui scintillent. Couleurs noir et rouge, toutes dans les variables `:root` de `src/styles/main.css`.
 - **Responsive mobile-first** : 2 colonnes sur mobile, 3 sur tablette, 5 sur ordinateur.
 - **Accessibilité** : HTML sémantique, lien d'évitement, `lang="fr"`, textes alternatifs, zones `aria-live` pour les chargements et erreurs, focus visible, gestion du focus après « Charger plus », respect de `prefers-reduced-motion`.
 

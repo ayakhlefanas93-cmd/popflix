@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 70">
+  <!-- Boules de Noël suspendues au-dessus de la barre de recherche -->
+  <style>
+    .swing { transform-box: fill-box; transform-origin: 50% 0; animation: swing 3s ease-in-out infinite alternate; }
+    .swing.b { animation-delay: 1s; }
+    .swing.c { animation-delay: 2s; }
+    @keyframes swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+    @media (prefers-reduced-motion: reduce) { .swing { animation: none; } }
+  </style>
+  <!-- Branche de sapin -->
+  <path d="M0 6 Q150 18 300 6" stroke="#1f7a45" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M30 9l-6 8M70 12l-6 8M110 14l-6 8M150 15l-6 8M190 14l-6 8M230 12l-6 8M270 9l-6 8" stroke="#2e9e5b" stroke-width="4" stroke-linecap="round"/>
+  <!-- Sucre d'orge -->
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M24 64V34a9 9 0 0 1 18 0" stroke="#fff"/>
+    <path d="M24 64V34a9 9 0 0 1 18 0" stroke="#e50914" stroke-dasharray="5 5"/>
+  </g>
+  <!-- Boules -->
+  <g class="swing">
+    <path d="M90 12v20" stroke="#f2c14e" stroke-width="2"/>
+    <rect x="85" y="30" width="10" height="6" rx="1" fill="#f2c14e"/>
+    <circle cx="90" cy="48" r="13" fill="#e50914"/>
+    <circle cx="85" cy="43" r="3" fill="#fff" opacity="0.6"/>
+  </g>
+  <g class="swing b">
+    <path d="M150 15v12" stroke="#f2c14e" stroke-width="2"/>
+    <rect x="145" y="25" width="10" height="6" rx="1" fill="#f2c14e"/>
+    <circle cx="150" cy="42" r="11" fill="#f2c14e"/>
+    <circle cx="146" cy="38" r="2.5" fill="#fff" opacity="0.7"/>
+  </g>
+  <g class="swing c">
+    <path d="M210 14v18" stroke="#f2c14e" stroke-width="2"/>
+    <rect x="205" y="30" width="10" height="6" rx="1" fill="#f2c14e"/>
+    <circle cx="210" cy="48" r="13" fill="#fff"/>
+    <circle cx="205" cy="43" r="3" fill="#e50914" opacity="0.5"/>
+  </g>
+  <!-- Sucre d'orge -->
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M276 64V34a9 9 0 0 0 -18 0" stroke="#fff"/>
+    <path d="M276 64V34a9 9 0 0 0 -18 0" stroke="#e50914" stroke-dasharray="5 5"/>
+  </g>
+</svg>

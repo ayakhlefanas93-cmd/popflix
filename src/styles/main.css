@@ -228,13 +228,13 @@ ul {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* 3 colonnes : logo à gauche, maison au centre, colonne vide à droite */
 .site-header__inner {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-s);
-  padding-block: var(--space-s);
+  padding-block: var(--space-xs);
 }
 
 /* ----- Logo PopFlix (texte stylé, sans image) ----- */
@@ -299,30 +299,41 @@ ul {
   background: var(--color-white);
 }
 
-.nav {
-  display: flex;
-  gap: var(--space-xs);
-}
-
-.nav__link {
+/* ----- Maison en bonbons : bouton "Accueil" au centre du menu ----- */
+.home-link {
   display: block;
-  padding: var(--space-s) var(--space-m);
-  border-radius: 999px;
-  color: var(--color-text);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.2s, color 0.2s;
+  padding: var(--space-xs);
+  border-radius: var(--radius);
+  transition: transform 0.25s, filter 0.25s;
 }
 
-.nav__link:hover {
-  color: var(--color-white);
-  background: var(--color-surface-2);
+.home-link img {
+  width: 3.5rem;
+  height: auto;
 }
 
-/* Page en cours : en rouge */
-.nav__link[aria-current='page'] {
-  color: var(--color-white);
-  background: var(--color-red);
+/* Au survol (ou au clavier) la maison grossit et brille */
+.home-link:hover,
+.home-link:focus-visible {
+  transform: scale(1.12) rotate(-3deg);
+  filter: drop-shadow(0 0 0.6rem var(--color-red-glow));
+}
+
+/* Sur la page d'accueil, la maison brille en doré */
+.home-link[aria-current='page'] {
+  filter: drop-shadow(0 0 0.4rem rgb(242 193 78 / 55%));
+}
+
+/* ----- Sapin de Noël en fond d'écran ----- */
+.background-tree {
+  position: fixed;
+  right: -2rem;
+  bottom: 0;
+  z-index: -1; /* derrière tout le contenu */
+  height: 55vh;
+  width: auto;
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 /* ----- Pied de page ----- */
@@ -451,6 +462,42 @@ ul {
 .hero__text {
   margin: 0 0 var(--space-m);
   color: var(--color-text-muted);
+}
+
+/* Partie droite du bandeau : bonhomme + recherche */
+.hero__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+}
+
+.hero__buddy {
+  width: 10rem;
+  height: auto;
+  filter: drop-shadow(0 0 1.2rem rgb(242 193 78 / 25%));
+}
+
+.hero-search {
+  width: 100%;
+  max-width: 24rem;
+}
+
+/* Les boules suspendues au-dessus de la barre de recherche */
+.hero-search__decor {
+  width: 100%;
+  height: auto;
+  margin-bottom: -0.6rem;
+}
+
+.hero-search__field {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.hero-search__field .button {
+  flex-shrink: 0;
 }
 
 .hero__actions {
@@ -892,12 +939,36 @@ ul {
     font-size: 2rem;
   }
 
+  .home-link img {
+    width: 4.5rem;
+  }
+
   .movie-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 22rem;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .hero__aside {
+    margin-top: 0;
+  }
+
+  .hero__buddy {
+    width: 12rem;
+  }
+
   .hero__title {
     font-size: 2.75rem;
+  }
+
+  .background-tree {
+    height: 75vh;
+    right: 1rem;
   }
 
   .movie-details {
