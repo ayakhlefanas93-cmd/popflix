@@ -31,7 +31,6 @@ function resetResults() {
   loadMoreButton.hidden = true;
 }
 
-/** Garde la recherche dans l'URL (?q=...) sans recharger la page. */
 function updateUrl(query) {
   const url = new URL(window.location.href);
   if (query) url.searchParams.set('q', query);
@@ -39,11 +38,6 @@ function updateUrl(query) {
   window.history.replaceState(null, '', url);
 }
 
-/**
- * Lance une recherche : appelée pendant la saisie (avec un délai)
- * et à la validation du formulaire.
- * @param {string} rawQuery
- */
 async function runSearch(rawQuery) {
   const query = rawQuery.trim();
   updateUrl(query);
@@ -64,7 +58,7 @@ async function runSearch(rawQuery) {
     results.replaceChildren(...movies.map((movie) => createMovieCard(movie)));
     showSummary();
   } catch (error) {
-    if (isAbortError(error)) return; // une recherche plus récente a pris le relais
+    if (isAbortError(error)) return;
     resetResults();
     status.error(error.message);
   }
@@ -80,7 +74,7 @@ async function loadMoreResults() {
     const cards = movies.map((movie) => createMovieCard(movie));
     results.append(...cards);
     showSummary();
-    // Accessibilité : on place le focus sur le premier nouveau résultat
+
     cards[0]?.querySelector('a')?.focus();
   } catch (error) {
     if (!isAbortError(error)) status.error(error.message);
@@ -90,20 +84,18 @@ async function loadMoreResults() {
   }
 }
 
-// Recherche en temps réel : on attend que l'utilisateur arrête de taper
 const debouncedSearch = debounce(runSearch, SEARCH_DEBOUNCE_MS);
 
 input.addEventListener('input', () => debouncedSearch(input.value));
 
 form.addEventListener('submit', (event) => {
-  event.preventDefault(); // interdit le rechargement de la page
+  event.preventDefault();
   debouncedSearch.cancel();
   runSearch(input.value);
 });
 
 loadMoreButton.addEventListener('click', loadMoreResults);
 
-// Si l'URL contient déjà une recherche (?q=...), on la relance
 const initialQuery = new URLSearchParams(window.location.search).get('q');
 if (initialQuery) {
   input.value = initialQuery;

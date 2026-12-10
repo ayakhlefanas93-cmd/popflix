@@ -1,49 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
-  <!-- Maison en pain d'épices et bonbons (bouton Accueil du menu) -->
   <style>
     .window { animation: glow 2.5s ease-in-out infinite alternate; }
     @keyframes glow { to { opacity: 0.6; } }
     @media (prefers-reduced-motion: reduce) { .window { animation: none; } }
   </style>
-
-  <!-- Cheminée avec de la neige -->
   <rect x="78" y="14" width="12" height="22" fill="#8a4b1c"/>
   <rect x="76" y="11" width="16" height="6" rx="3" fill="#fff"/>
-
-  <!-- Murs en pain d'épices -->
   <rect x="22" y="46" width="76" height="50" rx="3" fill="#c47a3a"/>
-
-  <!-- Toit en chocolat + glaçage blanc ondulé -->
   <polygon points="8,50 60,10 112,50" fill="#5c2e12"/>
   <path d="M8 50 Q14 58 20 50 Q26 58 32 50 Q38 58 44 50 Q50 58 56 50 Q62 58 68 50 Q74 58 80 50 Q86 58 92 50 Q98 58 104 50 Q110 58 112 50 L112 47 L8 47 Z" fill="#fff"/>
   <path d="M60 10 L8 50" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
   <path d="M60 10 L112 50" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-
-  <!-- Bonbons sur le toit -->
   <circle cx="44" cy="34" r="4" fill="#e50914"/>
   <circle cx="60" cy="26" r="4" fill="#2e9e5b"/>
   <circle cx="76" cy="38" r="4" fill="#f2c14e"/>
   <circle cx="58" cy="40" r="3.5" fill="#ff7aa8"/>
-
-  <!-- Fenêtres éclairées -->
   <g class="window">
     <rect x="30" y="58" width="16" height="16" rx="2" fill="#f2c14e"/>
     <rect x="74" y="58" width="16" height="16" rx="2" fill="#f2c14e"/>
   </g>
   <path d="M38 58v16M30 66h16M82 58v16M74 66h16" stroke="#fff" stroke-width="2"/>
-
-  <!-- Porte rouge arrondie -->
   <path d="M51 96V76a9 9 0 0 1 18 0v20z" fill="#e50914"/>
   <circle cx="65" cy="86" r="1.6" fill="#f2c14e"/>
-
-  <!-- Sucres d'orge de chaque côté -->
   <g stroke-linecap="round" fill="none" stroke-width="4">
     <path d="M16 96V66a5 5 0 0 1 10 0" stroke="#fff"/>
     <path d="M16 96V66a5 5 0 0 1 10 0" stroke="#e50914" stroke-dasharray="4 4"/>
     <path d="M104 96V66a5 5 0 0 0 -10 0" stroke="#fff"/>
     <path d="M104 96V66a5 5 0 0 0 -10 0" stroke="#e50914" stroke-dasharray="4 4"/>
   </g>
-
-  <!-- Neige au sol -->
   <rect x="4" y="94" width="112" height="6" rx="3" fill="#fff"/>
 </svg>

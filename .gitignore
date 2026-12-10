@@ -1,10 +1,7 @@
-# Dépendances (cf. chapitre NPM : ne jamais versionner node_modules)
 node_modules/
 
-# Build généré par Vite
 dist/
 
-# Fichiers d'environnement et logs
 .env
 .env.local
 *.log

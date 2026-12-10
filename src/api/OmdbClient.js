@@ -3,7 +3,6 @@ import { Movie } from '../models/Movie.js';
 
 const PLACEHOLDER_KEY = 'VOTRE_CLE_API';
 
-/** Traductions des messages d'erreur renvoyés par OMDb. */
 const ERROR_MESSAGES = {
   'Movie not found!': 'Aucun film ne correspond à cette recherche.',
   'Too many results.': 'Trop de résultats : précisez votre recherche.',
@@ -12,7 +11,6 @@ const ERROR_MESSAGES = {
   'Request limit reached!': 'Limite de requêtes OMDb atteinte pour aujourd’hui.',
 };
 
-/** Erreur "métier" dont le message peut être affiché tel quel à l'utilisateur. */
 export class OmdbError extends Error {
   constructor(message) {
     super(message);
@@ -20,10 +18,6 @@ export class OmdbError extends Error {
   }
 }
 
-/**
- * Client de l'API OMDb : centralise la construction des URL,
- * les appels fetch et la gestion des erreurs.
- */
 export class OmdbClient {
   #apiKey;
   #baseUrl;
@@ -37,11 +31,6 @@ export class OmdbClient {
     return Boolean(this.#apiKey) && this.#apiKey !== PLACEHOLDER_KEY;
   }
 
-  /**
-   * Requête générique vers OMDb.
-   * @param {Record<string, string | number>} params
-   * @param {AbortSignal} [signal] permet d'annuler la requête
-   */
   async #request(params, signal) {
     if (!this.hasApiKey) {
       throw new OmdbError(
@@ -60,7 +49,6 @@ export class OmdbClient {
       throw new OmdbError('Impossible de contacter OMDb. Vérifiez votre connexion.');
     }
 
-    // OMDb renvoie 401 pour une clé invalide, avec un JSON explicatif
     const data = await response.json().catch(() => null);
 
     if (!data) {
@@ -72,43 +60,23 @@ export class OmdbClient {
     return data;
   }
 
-  /**
-   * Récupère un film complet par son identifiant IMDb.
-   * @param {string} id ex : "tt0816692"
-   * @param {{ plot?: 'short' | 'full', signal?: AbortSignal }} [options]
-   * @returns {Promise<Movie>}
-   */
   async getMovieById(id, { plot = 'short', signal } = {}) {
     const data = await this.#request({ i: id, plot }, signal);
     return new Movie(data);
   }
 
-  /**
-   * Récupère plusieurs films en parallèle.
-   * Un film en erreur n'empêche pas l'affichage des autres.
-   * @param {string[]} ids
-   * @returns {Promise<Movie[]>}
-   */
   async getMoviesByIds(ids) {
     const results = await Promise.allSettled(ids.map((id) => this.getMovieById(id)));
     const movies = results
       .filter((result) => result.status === 'fulfilled')
       .map((result) => result.value);
 
-    // Si tout a échoué, on remonte la première erreur (ex : clé invalide)
     if (movies.length === 0 && results.length > 0) {
       throw results[0].reason;
     }
     return movies;
   }
 
-  /**
-   * Recherche des films par titre (10 résultats par page côté OMDb).
-   * @param {string} query
-   * @param {number} [page]
-   * @param {{ signal?: AbortSignal }} [options]
-   * @returns {Promise<{ movies: Movie[], total: number }>}
-   */
   async searchMovies(query, page = 1, { signal } = {}) {
     const data = await this.#request({ s: query, type: 'movie', page }, signal);
     return {
