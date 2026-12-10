@@ -9,8 +9,6 @@ initChristmasTheme();
 
 const client = new OmdbClient();
 
-// ----- Films populaires : les 5 premiers, puis 5 de plus à chaque clic -----
-
 const popularShowcase = new MovieShowcase({
   client,
   ids: POPULAR_MOVIE_IDS,
@@ -19,8 +17,6 @@ const popularShowcase = new MovieShowcase({
   button: document.querySelector('#popular-more'),
   status: document.querySelector('#popular-status'),
 });
-
-// ----- Films de Noël : même fonctionnement, autre sélection -----
 
 const christmasShowcase = new MovieShowcase({
   client,
@@ -33,8 +29,6 @@ const christmasShowcase = new MovieShowcase({
 
 popularShowcase.loadNext();
 christmasShowcase.loadNext();
-
-// ----- Historique des films consultés -----
 
 const historyStore = new HistoryStore();
 const historyList = document.querySelector('#history-list');
@@ -54,5 +48,4 @@ historyClearButton.addEventListener('click', () => {
   historyEmpty.focus();
 });
 
-// La page peut être restaurée depuis le cache (bouton "Retour") : on rafraîchit
 window.addEventListener('pageshow', showHistory);

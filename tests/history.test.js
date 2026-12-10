@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { HistoryStore } from '../src/storage/HistoryStore.js';
 import { Movie } from '../src/models/Movie.js';
 
-/** Faux localStorage en mémoire pour tester sans navigateur. */
 class MemoryStorage {
   #data = new Map();
   getItem(key) {

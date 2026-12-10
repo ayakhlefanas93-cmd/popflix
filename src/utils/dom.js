@@ -1,13 +1,3 @@
-/**
- * Petit utilitaire pour créer un élément du DOM en une ligne.
- * On utilise textContent (et jamais innerHTML) pour les données de l'API :
- * cela évite toute injection de HTML.
- *
- * @param {string} tag
- * @param {Record<string, any>} [attributes] attributs HTML (+ "text" et "className")
- * @param {(Node | string | null)[]} [children]
- * @returns {HTMLElement}
- */
 export function createElement(tag, attributes = {}, children = []) {
   const element = document.createElement(tag);
 

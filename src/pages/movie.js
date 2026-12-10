@@ -14,7 +14,6 @@ const container = document.querySelector('#movie-details');
 const backLink = document.querySelector('#back-link');
 const status = new StatusMessage(document.querySelector('#movie-status'));
 
-/** Le lien "Retour" ramène à la page précédente du site (accueil ou recherche). */
 function setupBackLink() {
   const referrer = document.referrer ? new URL(document.referrer) : null;
   if (referrer?.origin === window.location.origin) {
@@ -36,7 +35,7 @@ async function showMovie() {
     const movie = await client.getMovieById(id, { plot: 'full' });
     document.title = `PopFlix - ${movie.title}`;
     container.replaceChildren(createMovieDetails(movie));
-    historyStore.add(movie); // le film rejoint l'historique de l'utilisateur
+    historyStore.add(movie);
     status.clear();
   } catch (error) {
     status.error(error.message);

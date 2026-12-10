@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="PopFlix : les films à l'affiche de votre cinéma." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Polices Google Fonts : Poppins (titres) et Inter (textes) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,14 +16,11 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Aller au contenu principal</a>
-
     <header class="site-header">
       <div class="container site-header__inner">
-        <!-- Logo 100 % CSS : le bonnet de Noël est dessiné en CSS sur le "P" -->
         <a class="logo" href="index.html">
           <span class="logo__pop"><span class="logo__hat">P</span>op</span><span class="logo__flix">Flix</span>
         </a>
-        <!-- Navigation : la maison en bonbons est le bouton "Accueil" -->
         <nav class="site-nav" aria-label="Navigation principale">
           <a class="home-link" href="index.html" aria-current="page">
             <img src="/decor/candy-house.svg" alt="Accueil" width="72" height="60" />
@@ -32,7 +28,6 @@
         </nav>
       </div>
     </header>
-
     <main id="main" class="container">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero__content">
@@ -43,9 +38,7 @@
             <a class="button button--secondary" href="#christmas-title">Films de Noël</a>
           </div>
         </div>
-
         <div class="hero__aside">
-          <!-- Bonhomme en pain d'épices qui mange du popcorn (SVG animé) -->
           <img
             class="hero__buddy"
             src="/decor/popcorn-buddy.svg"
@@ -53,8 +46,6 @@
             width="220"
             height="200"
           />
-
-          <!-- Barre de recherche décorée : envoie vers search.html?q=... -->
           <form class="hero-search" action="search.html" method="get" role="search">
             <img class="hero-search__decor" src="/decor/baubles.svg" alt="" aria-hidden="true" />
             <label class="visually-hidden" for="hero-search-input">Rechercher un film</label>
@@ -73,7 +64,6 @@
           </form>
         </div>
       </section>
-
       <section class="section" aria-labelledby="popular-title">
         <h2 id="popular-title" class="section__title">Films populaires</h2>
         <ul id="popular-list" class="movie-grid" aria-live="polite" aria-busy="false"></ul>
@@ -82,7 +72,6 @@
           <button id="popular-more" class="button" type="button">Charger plus de films</button>
         </div>
       </section>
-
       <section class="section section--christmas" aria-labelledby="christmas-title">
         <h2 id="christmas-title" class="section__title" tabindex="-1">Films de Noël</h2>
         <p class="section__intro">Les classiques à voir en famille pendant les fêtes.</p>
@@ -92,7 +81,6 @@
           <button id="christmas-more" class="button" type="button">Plus de films de Noël</button>
         </div>
       </section>
-
       <section class="section" aria-labelledby="history-title">
         <div class="section__header">
           <h2 id="history-title" class="section__title">Vos derniers films consultés</h2>
@@ -106,8 +94,6 @@
         <ul id="history-list" class="history-list"></ul>
       </section>
     </main>
-
-    <!-- Pied de page : logo, navigation, source des données (API OMDb) -->
     <footer class="site-footer">
       <div class="container site-footer__grid">
         <div class="site-footer__brand">
@@ -116,7 +102,6 @@
           </a>
           <p class="site-footer__tagline">Votre soirée cinéma, version Noël.</p>
         </div>
-
         <nav class="site-footer__nav" aria-label="Liens du pied de page">
           <h2 class="site-footer__title">Explorer</h2>
           <ul>
@@ -125,10 +110,8 @@
             <li><a href="index.html#christmas-title">Films de Noël</a></li>
           </ul>
         </nav>
-
         <div class="site-footer__data">
           <h2 class="site-footer__title">Données</h2>
-          <!-- Badge qui cite l'API utilisée -->
           <a class="api-badge" href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">
             <svg class="api-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
               <rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
@@ -145,9 +128,7 @@
           </p>
         </div>
       </div>
-
     </footer>
-
     <script type="module" src="/src/pages/home.js"></script>
   </body>
 </html>

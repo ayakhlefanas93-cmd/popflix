@@ -1,11 +1,6 @@
-/**
- * Zone de message (chargement, erreur, information) annoncée
- * aux lecteurs d'écran grâce à aria-live.
- */
 export class StatusMessage {
   #element;
 
-  /** @param {HTMLElement} element doit avoir role="status" ou aria-live */
   constructor(element) {
     this.#element = element;
   }

@@ -1,9 +1,3 @@
-/**
- * Coupe un texte trop long sans couper un mot en deux.
- * @param {string | null} text
- * @param {number} maxLength
- * @returns {string | null}
- */
 export function truncate(text, maxLength) {
   if (!text || text.length <= maxLength) return text;
 
@@ -12,11 +6,6 @@ export function truncate(text, maxLength) {
   return `${cut.slice(0, lastSpace > 0 ? lastSpace : maxLength).trimEnd()}…`;
 }
 
-/**
- * Transforme "Action, Drame, Sci-Fi" en ["Action", "Drame", "Sci-Fi"].
- * @param {string | null} value
- * @returns {string[]}
- */
 export function splitList(value) {
   if (!value) return [];
   return value

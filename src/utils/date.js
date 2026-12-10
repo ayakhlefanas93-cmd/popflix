@@ -13,12 +13,6 @@ const MONTHS = {
   Dec: '12',
 };
 
-/**
- * Convertit une date OMDb ("15 Aug 2014") au format français "15/08/2014".
- * Retourne null si la date est absente ou illisible.
- * @param {string | null | undefined} omdbDate
- * @returns {string | null}
- */
 export function formatFrenchDate(omdbDate) {
   if (!omdbDate) return null;
 
