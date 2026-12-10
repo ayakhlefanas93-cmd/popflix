@@ -20,6 +20,12 @@
   --color-white: #ffffff;
   --color-gold: #f2c14e;
 
+  /* Fond d'écran : photo du marché de Noël + voile sombre pour la lisibilité */
+  --background-image: url('/decor/fond-noel.jpg');
+  --background-veil-top: rgb(7 7 8 / 20%);
+  --background-veil-bottom: rgb(7 7 8 / 78%);
+  --background-red-glow: rgb(229 9 20 / 22%);
+
   /* Textes */
   --color-text: #f5f5f7;
   --color-text-muted: #b4b4bf;
@@ -60,9 +66,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse at top, rgb(229 9 20 / 12%), transparent 55%),
-    var(--color-black);
+  background: var(--color-black);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -71,6 +75,20 @@ body {
 
 main {
   flex: 1;
+}
+
+/* Fond d'écran fixe : la photo reste en place quand on fait défiler.
+   On utilise un pseudo-élément fixe (plus fluide que background-attachment: fixed,
+   qui ne marche pas sur mobile). Le dégradé noir/rouge garde le texte lisible. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at top, var(--background-red-glow), transparent 60%),
+    linear-gradient(to bottom, var(--background-veil-top), var(--background-veil-bottom)),
+    var(--background-image) center / cover no-repeat;
 }
 
 img {
@@ -324,18 +342,6 @@ ul {
   filter: drop-shadow(0 0 0.4rem rgb(242 193 78 / 55%));
 }
 
-/* ----- Sapin de Noël en fond d'écran ----- */
-.background-tree {
-  position: fixed;
-  right: -2rem;
-  bottom: 0;
-  z-index: -1; /* derrière tout le contenu */
-  height: 55vh;
-  width: auto;
-  opacity: 0.35;
-  pointer-events: none;
-}
-
 /* ----- Pied de page ----- */
 .site-footer {
   margin-top: var(--space-xl);
@@ -413,7 +419,8 @@ ul {
   border-radius: var(--radius);
   background:
     radial-gradient(circle at 85% 20%, rgb(229 9 20 / 35%), transparent 55%),
-    var(--color-surface);
+    rgb(20 20 23 / 72%);
+  backdrop-filter: blur(6px);
 }
 
 /* Les étoiles : des petits points dorés/blancs dessinés en dégradés */
@@ -788,10 +795,16 @@ ul {
   text-decoration: none;
 }
 
+/* Fiche du film sur un panneau sombre : le texte reste lisible sur la photo de fond */
 .movie-details {
   display: grid;
   gap: var(--space-l);
   margin-top: var(--space-m);
+  padding: var(--space-l) var(--space-m);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: rgb(20 20 23 / 82%);
+  backdrop-filter: blur(6px);
 }
 
 .movie-details__poster {
@@ -966,12 +979,9 @@ ul {
     font-size: 2.75rem;
   }
 
-  .background-tree {
-    height: 75vh;
-    right: 1rem;
-  }
 
   .movie-details {
+    padding: var(--space-xl);
     grid-template-columns: 20rem 1fr;
     align-items: start;
     gap: var(--space-xl);
