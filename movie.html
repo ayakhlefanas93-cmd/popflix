@@ -39,9 +39,48 @@
       <div id="movie-details" aria-live="polite" aria-busy="true"></div>
     </main>
 
+    <!-- Pied de page : logo, navigation, source des données (API OMDb) -->
     <footer class="site-footer">
-      <div class="container">
-        <p>PopFlix – Données fournies par <a href="https://www.omdbapi.com/">OMDb API</a>.</p>
+      <div class="container site-footer__grid">
+        <div class="site-footer__brand">
+          <a class="logo logo--small" href="index.html">
+            <span class="logo__pop"><span class="logo__hat">P</span>op</span><span class="logo__flix">Flix</span>
+          </a>
+          <p class="site-footer__tagline">Votre soirée cinéma, version Noël.</p>
+        </div>
+
+        <nav class="site-footer__nav" aria-label="Liens du pied de page">
+          <h2 class="site-footer__title">Explorer</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="search.html">Rechercher un film</a></li>
+            <li><a href="index.html#christmas-title">Films de Noël</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer__data">
+          <h2 class="site-footer__title">Données</h2>
+          <!-- Badge qui cite l'API utilisée -->
+          <a class="api-badge" href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">
+            <svg class="api-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M6 5v14M18 5v14M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="2" />
+            </svg>
+            <span class="api-badge__text">
+              <span class="api-badge__label">Propulsé par</span>
+              <strong>OMDb API</strong>
+            </span>
+            <span class="visually-hidden">(ouvre un nouvel onglet)</span>
+          </a>
+          <p class="site-footer__note">
+            Titres, affiches, résumés et notes proviennent de The Open Movie Database.
+          </p>
+        </div>
+      </div>
+
+      <div class="container site-footer__bottom">
+        <p>© <span data-current-year>2026</span> PopFlix · Mini-projet 1WEB1b</p>
+        <p>Joyeuses fêtes et bonnes séances !</p>
       </div>
     </footer>
 
